@@ -1,0 +1,47 @@
+{
+  "name": "startup-validator",
+  "version": "1.0.0",
+  "description": "Startup idea generation and validation using multi-agent pipeline",
+  "author": "Startup Agent System",
+  "commands": [
+    {
+      "name": "idea-generate",
+      "description": "Generate and refine startup ideas using AI agents",
+      "usage": "/idea-generate [topic]",
+      "examples": [
+        "/idea-generate AI productivity tools",
+        "/idea-generate fintech for freelancers"
+      ]
+    },
+    {
+      "name": "idea-validate",
+      "description": "Validate a startup idea through multi-agent pipeline",
+      "usage": "/idea-validate \"your startup idea\" [--depth mvp|standard|thorough]",
+      "examples": [
+        "/idea-validate \"AI code review for solo developers\"",
+        "/idea-validate \"B2B SaaS for remote team coordination\" --depth standard"
+      ]
+    }
+  ],
+  "skills": [
+    "market-research",
+    "pain-point-validation",
+    "solution-fit",
+    "business-model",
+    "gtm-strategy",
+    "report-generation"
+  ],
+  "agents": [
+    "supervisor",
+    "market-research",
+    "pain-point-validator",
+    "solution-fit-analyzer",
+    "business-model-validator",
+    "gtm-strategist",
+    "report-generator"
+  ],
+  "config": {
+    "validation_depths": ["mvp", "standard", "thorough"],
+    "default_depth": "mvp"
+  }
+}

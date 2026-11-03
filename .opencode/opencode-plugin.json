@@ -1,0 +1,27 @@
+{
+  "name": "startup-validator",
+  "version": "1.0.0",
+  "description": "Startup idea generation and validation using multi-agent pipeline",
+  "author": "Startup Agent System",
+  "commands": [
+    "idea-generate",
+    "idea-validate"
+  ],
+  "skills": [
+    "market-research",
+    "pain-point-validation",
+    "solution-fit",
+    "business-model",
+    "gtm-strategy",
+    "report-generation"
+  ],
+  "agents": [
+    "supervisor",
+    "market-research",
+    "pain-point-validator",
+    "solution-fit-analyzer",
+    "business-model-validator",
+    "gtm-strategist",
+    "report-generator"
+  ]
+}
