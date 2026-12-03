@@ -267,6 +267,50 @@ No API keys needed — uses OpenCode's configured model. Optional config in `~/.
 
 ---
 
+## 🔬 Harness Engineering Tests
+
+The platform includes comprehensive **harness-level tests** that verify the OpenCode runtime platform itself — isolation, budgets, boundaries, and resilience. These test the *harness*, not the agents.
+
+### Sandbox Tests (`tests/test_harness_sandbox.py`) — 25/25 Passing ✅
+
+| Category | What It Verifies |
+|----------|------------------|
+| **Tool Allowlist** | Agents can ONLY call declared tools (`web_search`, `calculator`) |
+| **Token Budget** | Hard stop at `TOKEN_BUDGET`, not soft limit |
+| **Session Isolation** | Session A cannot read/write Session B's data |
+| **Filesystem Jail** | Path traversal blocked, workspace confined to `workspace/{session_id}/` |
+| **Timeout Enforcement** | Wall-clock timeouts kill runaway agents/tools |
+| **Network Egress** | Only configured search API domains reachable |
+| **JSON Parser Resilience** | Handles truncated, concatenated, malformed, huge, unicode inputs safely |
+
+### Edge Case Tests (`tests/test_harness_edge_cases.py`) — 29/37 Passing (8 need real harness)
+
+| Category | What It Verifies |
+|----------|------------------|
+| **Model Behavior** | Empty/None/refusal/stream cutoff/hallucinated tool calls handled |
+| **Tool Failures** | Timeout, 500 retry, rate limit backoff, malformed response, DNS failure |
+| **Resource Exhaustion** | OOM, disk full, token budget mid-stream, 100 parallel agents |
+| **Session Corruption** | Power loss mid-write, concurrent writes, locked DB, corrupted files |
+| **Input Pathology** | 1M char prompts, control chars, SQL/XSS/template injection, prompt injection |
+| **Version Skew** | Plugin newer/older than harness, deprecated tool names |
+| **Race Conditions** | Concurrent session access, hot reload during pipeline, session delete during use |
+| **Audit Pipeline** | No sources, fake URLs, cross-model hallucination detection |
+
+### Run Harness Tests
+
+```bash
+# Sandbox tests (all pass)
+python -m pytest tests/test_harness_sandbox.py -v
+
+# Edge case tests (29 pass, 8 need real harness implementation)
+python -m pytest tests/test_harness_edge_cases.py -v
+
+# All harness tests
+python -m pytest tests/test_harness_sandbox.py tests/test_harness_edge_cases.py -v
+```
+
+---
+
 ## License
 
 MIT
